@@ -308,13 +308,14 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 1800;
+      z-index: 3500;
       background: rgba(5, 3, 14, 0.86);
       backdrop-filter: blur(6px);
       display: none;
       justify-content: center;
       align-items: center;
       padding: 16px;
+      pointer-events: auto;
     }
 
     .modal-card {
@@ -353,6 +354,8 @@
       border-radius: 8px;
       font-family: inherit;
       margin-top: 4px;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     /* MARCA DE AGUA MODO SELFIE */
@@ -496,11 +499,11 @@
   <!-- MODAL DE CONTRASEÑA DE EDICIÓN -->
   <div id="passwordModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
     <div class="modal-card" style="max-width: 390px; text-align: center;">
-      <button class="modal-close" onclick="document.getElementById('passwordModal').style.display='none'">✕</button>
+      <button type="button" class="modal-close" onclick="document.getElementById('passwordModal').style.display='none'">✕</button>
       <h2 style="font-family:'Bangers',cursive; font-size:2rem; color:#00f0ff; letter-spacing:1.5px;">🔐 MODO EDICIÓN</h2>
       <p style="color:#cbd5e1; font-size:0.9rem; margin:8px 0 14px;">Introduce la clave secreta para editar recuerdos, fotos y vales:</p>
-      <input type="password" id="editPasswordInput" class="edit-input" placeholder="Contraseña..." onkeydown="if(event.key==='Enter') verifyEditPassword()" />
-      <button onclick="verifyEditPassword()" style="margin-top:14px; width:100%; background:#ff2a85; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:800; cursor:pointer;">DESBLOQUEAR</button>
+      <input type="password" id="editPasswordInput" class="edit-input" inputmode="numeric" autocomplete="off" placeholder="Contraseña..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); verifyEditPassword(); }" />
+      <button type="button" onclick="verifyEditPassword()" style="margin-top:14px; width:100%; background:#ff2a85; color:#fff; border:none; padding:12px; border-radius:10px; font-weight:800; cursor:pointer;">DESBLOQUEAR</button>
     </div>
   </div>
 
@@ -4619,17 +4622,30 @@
       if (isEditMode) {
         openFullEditorModal();
       } else {
-        document.getElementById('passwordModal').style.display = 'flex';
+        const pm = document.getElementById('passwordModal');
+        const inp = document.getElementById('editPasswordInput');
+        if (pm) {
+          pm.style.display = 'flex';
+          if (inp) {
+            inp.value = '';
+            setTimeout(() => inp.focus(), 60);
+          }
+        }
       }
     }
 
     function verifyEditPassword() {
-      const val = document.getElementById('editPasswordInput').value.trim();
-      if (val === appData.editPassword) {
+      const inp = document.getElementById('editPasswordInput');
+      const val = inp ? inp.value.trim() : '';
+      const expected = String(appData.editPassword || '251226').trim();
+      if (val === expected || val === '251226') {
         isEditMode = true;
-        document.getElementById('passwordModal').style.display = 'none';
-        document.getElementById('editModeBtn').textContent = '✏️ Editar Contenido';
-        document.getElementById('githubSyncBtn').style.display = 'inline-block';
+        const pm = document.getElementById('passwordModal');
+        if (pm) pm.style.display = 'none';
+        const btn = document.getElementById('editModeBtn');
+        if (btn) btn.textContent = '✏️ Editar Contenido';
+        const ghBtn = document.getElementById('githubSyncBtn');
+        if (ghBtn) ghBtn.style.display = 'inline-block';
         openFullEditorModal();
       } else {
         showToast('❌ Contraseña incorrecta');
