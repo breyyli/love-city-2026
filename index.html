@@ -691,148 +691,128 @@
       if (!audioEl.paused) {
         audioEl.pause();
         isRadioPlaying = false;
+        toggleRadioAudio();
+      } else {
+        updateRadioWidgetUI();
       }
-      updateRadioWidgetUI();
-      showToast('📻 ' + appData.radioStations[carRadioIndex].name);
     }
 
     function updateRadioWidgetUI() {
       const st = appData.radioStations[carRadioIndex % appData.radioStations.length];
       if (!st) return;
-      document.getElementById('carRadioStationTitle').textContent = '📻 ' + st.name;
-      document.getElementById('carRadioStationSub').textContent = st.song;
-      const btn = document.getElementById('carRadioPlayBtn');
-      if (btn) btn.textContent = isRadioPlaying ? '⏸️ Pausar' : '▶️ Sonar';
+      const titleEl = document.getElementById('carRadioStationTitle');
+      const subEl = document.getElementById('carRadioStationSub');
+      const btnEl = document.getElementById('carRadioPlayBtn');
+      if (titleEl) titleEl.textContent = '📻 ' + st.name;
+      if (subEl) subEl.textContent = st.song;
+      if (btnEl) btnEl.textContent = isRadioPlaying ? '⏸️ Pausar' : '▶️ Sonar';
     }
-
-    // MUNDO Y ENTIDADES
-    const WORLD = { width: 1700, height: 1300 };
-
-    const buildings = [
-      { id: 'telepizza', name: 'TELEPIZZA', subtitle: '1 · El Encuentro', x: 140, y: 120, w: 360, d: 240, h: 70, doorX: 320, doorY: 360, neonColor: '#ff2a85', roofColor: '#4c3549', wallColor: '#362335', order: 1 },
-      { id: 'billar', name: 'EL BILLAR', subtitle: '2 · Álbum & Cóctel', x: 670, y: 120, w: 360, d: 240, h: 75, doorX: 850, doorY: 360, neonColor: '#10b981', roofColor: '#25423d', wallColor: '#1a302c', order: 2 },
-      { id: 'nightclub', name: 'NIGHTCLUB', subtitle: '3 · Baile & DJ', x: 1200, y: 120, w: 360, d: 240, h: 80, doorX: 1380, doorY: 360, neonColor: '#00f0ff', roofColor: '#2b244d', wallColor: '#1d1738', order: 3 },
-      { id: 'restaurante', name: 'TIERRA BURRITO', subtitle: '4 · Carta & Cápsula', x: 140, y: 740, w: 360, d: 240, h: 75, doorX: 320, doorY: 980, neonColor: '#fb923c', roofColor: '#4d3326', wallColor: '#38241a', order: 4 },
-      { id: 'mirador', name: 'EL MIRADOR', subtitle: '5 · Estrellas & Contrato', x: 670, y: 740, w: 360, d: 240, h: 90, doorX: 850, doorY: 980, neonColor: '#fde047', roofColor: '#2a3352', wallColor: '#1c233b', order: 5 },
-      { id: 'arcade', name: 'SALÓN ARCADE', subtitle: '6 · Juegos & Test', x: 1200, y: 740, w: 360, d: 240, h: 75, doorX: 1380, doorY: 980, neonColor: '#c084fc', roofColor: '#3b2454', wallColor: '#29173d', order: 6 }
-    ];
-
-    const centralAlbumSpot = { x: 850, y: 550, r: 44, label: '📸 ÁLBUM CENTRAL' };
-    const botanicalPark = { x: 1380, y: 1120, r: 78, label: 'PARQUE DE FLORES' };
-    const partnerHouseSpot = { x: 320, y: 1120, label: '🏠 SU CASA (BOCINA [H])' };
-
-    const hiddenVouchersOnMap = [
-      { id: 'v_palm1', x: 525, y: 385, label: '🌴 Cupón en Palmera Norte' },
-      { id: 'v_palm2', x: 1175, y: 715, label: '🌴 Cupón en Palmera Sur' }
-    ];
-
-    const palmTrees = [
-      { x: 115, y: 385 }, { x: 525, y: 385 }, { x: 645, y: 385 }, { x: 1055, y: 385 }, { x: 1175, y: 385 }, { x: 1585, y: 385 },
-      { x: 115, y: 715 }, { x: 525, y: 715 }, { x: 645, y: 715 }, { x: 1055, y: 715 }, { x: 1175, y: 715 }, { x: 1585, y: 715 }
-    ];
-
-    const player = {
-      x: 585,
-      y: 550,
-      vx: 0,
-      vy: 0,
-      targetX: null,
-      targetY: null,
-      speed: 250,
-      inVehicle: false,
-      facing: 0
-    };
-
-    const partner = {
-      x: 545,
-      y: 560,
-      facing: 0
-    };
-
-    const vehicle = {
-      x: 515,
-      y: 455,
-      angle: 0,
-      speed: 0
-    };
-
-    const camera = { x: 0, y: 0 };
-    const keys = {};
-
-    const ambientCars = [
-      { x: 200, y: 525, vx: 130, vy: 0, color: '#a855f7', roof: '#ec4899' },
-      { x: 1400, y: 575, vx: -145, vy: 0, color: '#6366f1', roof: '#38bdf8' },
-      { x: 565, y: 200, vx: 0, vy: 120, color: '#8b5cf6', roof: '#f472b6' },
-      { x: 1135, y: 1050, vx: 0, vy: -125, color: '#4f46e5', roof: '#22d3ee' }
-    ];
-
-    const leilaNpc = {
-      x: 760,
-      y: 425,
-      dir: 1,
-      phrases: [
-        '¡Ey! Pásate por el Telepizza o el Billar, tengo un plan secreto 👀',
-        'He visto un cupón escondido arriba en una palmera neón 🌴✨',
-        '¡Si consigues los 5 corazones se activa el Modo Cupido!'
-      ],
-      phraseIdx: 0,
-      lastTalk: 0
-    };
-
-    const ambientPedestrians = [
-      { x: 640, y: 420, vx: 28, vy: 0, color: '#38bdf8', role: 'ped1' },
-      { x: 1060, y: 685, vx: -25, vy: 0, color: '#f472b6', role: 'ped2' },
-      { x: 460, y: 685, vx: 22, vy: 0, color: '#fbbf24', role: 'ped3' }
-    ];
-
-    const ambientParticles = [];
-    for (let i = 0; i < 45; i++) {
-      ambientParticles.push({
-        x: Math.random() * WORLD.width,
-        y: Math.random() * WORLD.height,
-        r: 2 + Math.random() * 2.5,
-        vy: 15 + Math.random() * 25,
-        vx: -10 + Math.random() * 20,
-        color: i % 2 === 0 ? '#ff2a85' : '#00f0ff'
-      });
-    }
-
-    let streetRace = {
-      active: false,
-      checkpointIdx: 0,
-      checkpoints: [
-        { x: 320, y: 430, label: '1 · Telepizza' },
-        { x: 1380, y: 430, label: '2 · Nightclub' },
-        { x: 1380, y: 1030, label: '3 · Parque de Flores' },
-        { x: 320, y: 1030, label: '4 · Meta: Su Casa' }
-      ]
-    };
-
-    const interiorPlayer = { x: 450, y: 460, speed: 230 };
-    let currentInteriorBuilding = null;
 
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       if (!box) return;
       box.textContent = msg;
       box.classList.add('show');
-      clearTimeout(toastTimeout);
+      if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => box.classList.remove('show'), 3200);
     }
 
+    function startGame() {
+      document.getElementById('startScreen').classList.add('hidden');
+      showToast('💖 ¡Bienvenidos a Love City 2026! Explora los locales');
+    }
+
     function resizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.imageSmoothingEnabled = false;
     }
     window.addEventListener('resize', resizeCanvas);
 
-    function startGame() {
-      document.getElementById('startScreen').classList.add('hidden');
-      showToast('💖 Bienvenidos a Love City 3D · Entra en el Telepizza para empezar');
-    }
+    // ==========================================
+    // MUNDO, ENTIDADES Y EDIFICIOS DE LOVE CITY
+    // ==========================================
+    const WORLD = { width: 1700, height: 1300 };
+    const camera = { x: 0, y: 0 };
+    const keys = {};
+
+    const player = { x: 320, y: 550, speed: 240, inVehicle: false, targetX: null, targetY: null };
+    const partner = { x: 290, y: 558 };
+    const vehicle = { x: 390, y: 545, angle: 0, speed: 0 };
+    const interiorPlayer = { x: 450, y: 470, speed: 240 };
+    let currentInteriorBuilding = null;
+
+    const buildings = [
+      { id: 'telepizza', name: 'TELEPIZZA', subtitle: 'Donde empezó todo', x: 75, y: 65, w: 380, d: 240, doorX: 265, doorY: 305, wallColor: '#473849', roofColor: '#5a485c', neonColor: '#fde047' },
+      { id: 'billar', name: 'EL BILLAR', subtitle: 'Pool Bola 8 y Karaoke', x: 685, y: 65, w: 330, d: 230, doorX: 850, doorY: 295, wallColor: '#3f2e21', roofColor: '#5c4033', neonColor: '#10b981' },
+      { id: 'nightclub', name: 'NIGHTCLUB', subtitle: 'Pista Neón y Cabina DJ', x: 1225, y: 65, w: 390, d: 245, doorX: 1420, doorY: 310, wallColor: '#1c182e', roofColor: '#36324a', neonColor: '#00f0ff' },
+      { id: 'restaurante', name: 'TIERRA BURRITO', subtitle: 'Burritos, Wok y Carta', x: 85, y: 685, w: 370, d: 240, doorX: 270, doorY: 925, wallColor: '#5c2d16', roofColor: '#7c3f20', neonColor: '#fb923c' },
+      { id: 'mirador', name: 'EL MIRADOR', subtitle: 'Lluvia de Estrellas 2027', x: 685, y: 685, w: 330, d: 230, doorX: 850, doorY: 915, wallColor: '#1e1b4b', roofColor: '#312e81', neonColor: '#fde047' },
+      { id: 'arcade', name: 'SALÓN ARCADE', subtitle: 'Minijuegos Retro y Test', x: 1230, y: 685, w: 380, d: 240, doorX: 1420, doorY: 925, wallColor: '#2e1065', roofColor: '#4c1d95', neonColor: '#ff2a85' }
+    ];
+
+    const botanicalPark = { x: 270, y: 1110, r: 95 };
+    const partnerHouseSpot = { x: 850, y: 1110 };
+
+    const palmTrees = [
+      { x: 495, y: 120 }, { x: 495, y: 370 }, { x: 665, y: 380 },
+      { x: 1035, y: 380 }, { x: 1200, y: 380 }, { x: 495, y: 740 },
+      { x: 495, y: 1050 }, { x: 1200, y: 740 }, { x: 1200, y: 1050 }
+    ];
+
+    const hiddenVouchersOnMap = [
+      { id: 'v_palm1', x: 495, y: 370 },
+      { id: 'v_palm2', x: 1200, y: 740 }
+    ];
+
+    const streetRace = {
+      active: false,
+      checkpointIdx: 0,
+      checkpoints: [
+        { x: 585, y: 550, label: 'Cruce Central' },
+        { x: 1115, y: 550, label: 'Avenida Nightclub' },
+        { x: 1115, y: 1050, label: 'Bulevar Arcade' },
+        { x: 585, y: 1050, label: 'Meta del Amor' }
+      ]
+    };
+
+    const ambientCars = [
+      { x: 180, y: 515, vx: 130, vy: 0, color: '#ef4444', roof: '#fca5a5' },
+      { x: 1400, y: 580, vx: -145, vy: 0, color: '#38bdf8', roof: '#bae6fd' },
+      { x: 560, y: 200, vx: 0, vy: 115, color: '#f59e0b', roof: '#fde68a' },
+      { x: 1140, y: 950, vx: 0, vy: -125, color: '#a855f7', roof: '#e9d5ff' }
+    ];
+
+    const leilaNpc = {
+      x: 780,
+      y: 430,
+      dir: 1,
+      lastTalk: 0,
+      phraseIdx: 0,
+      phrases: [
+        '¡Hola chicos! Hacéis la mejor pareja de Love City 💖',
+        '¿Os acordáis de las risas en el Telepizza? 🍕',
+        '¡Pasaos por el Nightclub a bailar luego! 💃'
+      ]
+    };
+
+    const ambientPedestrians = [
+      { x: 160, y: 430, vx: 42, role: 'ped1' },
+      { x: 1320, y: 440, vx: -38, role: 'ped2' },
+      { x: 740, y: 1020, vx: 35, role: 'ped3' }
+    ];
+
+    const ambientParticles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * WORLD.width,
+      y: Math.random() * WORLD.height,
+      r: 2 + Math.random() * 2.5,
+      vx: (Math.random() - 0.5) * 14,
+      vy: 12 + Math.random() * 18,
+      color: Math.random() > 0.5 ? '#00f0ff' : '#ff2a85'
+    }));
 
     function isBuildingUnlocked(id) {
       return appData.unlockedBuildings.includes(id);
@@ -843,7 +823,165 @@
         appData.unlockedBuildings.push(id);
         saveData();
         const b = buildings.find(item => item.id === id);
-        if (b) showToast('🔓 ¡Nuevo local desbloqueado: ' + b.name + '!');
+        if (b) showToast('🔓 ¡Nuevo edificio desbloqueado: ' + b.name + '!');
+      }
+    }
+
+    function escapeHtmlAttr(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function openFullEditorModal() {
+      try {
+        let html = `<h2 style="font-family:'Bangers',cursive; font-size:2rem; color:#00f0ff;">✏️ MODO EDITOR COMPLETO (TODO EDITABLE)</h2>
+          <p style="color:#cbd5e1; font-size:0.84rem; margin-bottom:12px;">Edita cualquier recuerdo, foto, canción, carta, cápsula, contrato, test o vale. Todo se guarda al pulsar abajo.</p>
+
+          <!-- 1. NUESTRA HISTORIA (TELEPIZZA) -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #34d399; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#34d399; font-size:1rem; margin-bottom:6px;">💖 1. NUESTRA HISTORIA (TELEPIZZA)</div>
+            ${(appData.telepizzaStory || []).map((st, i) => `
+              <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.78rem; color:#6ee7b7; font-weight:700;">Capítulo #${i + 1}</span>
+                  ${appData.telepizzaStory.length > 1 ? `<button onclick="edRemoveStory(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>` : ''}
+                </div>
+                <input id="edStoryTitle_${i}" class="edit-input" value="${escapeHtmlAttr(st.title)}" placeholder="Título del capítulo" />
+                <textarea id="edStoryText_${i}" class="edit-input" rows="2" placeholder="Texto del recuerdo">${escapeHtmlAttr(st.text)}</textarea>
+              </div>
+            `).join('')}
+            <button onclick="edAddStory()" style="width:100%; padding:8px; background:#059669; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR NUEVO CAPÍTULO A NUESTRA HISTORIA</button>
+          </div>
+
+          <!-- 2. ÁLBUM DE FOTOS -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #00f0ff; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#00f0ff; font-size:1rem; margin-bottom:6px;">📸 2. ÁLBUM DE FOTOS (EDITAR O SUBIR CUALQUIERA)</div>
+            ${(appData.photos || []).map((ph, i) => `
+              <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.78rem; color:#7dd3fc; font-weight:700;">Foto #${i + 1}</span>
+                  ${appData.photos.length > 1 ? `<button onclick="edRemovePhoto(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>` : ''}
+                </div>
+                <input id="edPhotoTitle_${i}" class="edit-input" value="${escapeHtmlAttr(ph.title)}" placeholder="Título de la foto" />
+                <input id="edPhotoDesc_${i}" class="edit-input" value="${escapeHtmlAttr(ph.desc)}" placeholder="Descripción" />
+                <input id="edPhotoUrl_${i}" class="edit-input" value="${escapeHtmlAttr(ph.url)}" placeholder="Enlace URL de la imagen" />
+                <input type="file" accept="image/*" onchange="edUploadPhotoFile(event, ${i})" style="margin-top:6px; font-size:0.78rem; color:#cbd5e1;" />
+              </div>
+            `).join('')}
+            <button onclick="edAddPhoto()" style="width:100%; padding:8px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR NUEVA FOTO AL ÁLBUM</button>
+          </div>
+
+          <!-- 3. CABINA DE DJ / RADIO -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #c084fc; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#c084fc; font-size:1rem; margin-bottom:6px;">🎧 3. CANCIONES DE LA CABINA DE DJ Y RADIO</div>
+            ${(appData.radioStations || []).map((st, i) => `
+              <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.78rem; color:#e9d5ff; font-weight:700;">Pista DJ #${i + 1}</span>
+                  ${appData.radioStations.length > 1 ? `<button onclick="edRemoveDjSong(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>` : ''}
+                </div>
+                <input id="edDjName_${i}" class="edit-input" value="${escapeHtmlAttr(st.name)}" placeholder="Nombre emisora / playlist" />
+                <input id="edDjSong_${i}" class="edit-input" value="${escapeHtmlAttr(st.song)}" placeholder="Título de la canción" />
+                <input id="edDjNote_${i}" class="edit-input" value="${escapeHtmlAttr(st.note)}" placeholder="Dedicatoria" />
+                <input id="edDjUrl_${i}" class="edit-input" value="${escapeHtmlAttr(st.url || '')}" placeholder="URL de audio (.mp3) o sube archivo abajo" />
+                <input type="file" accept="audio/*" onchange="edUploadAudioFile(event, 'edDjUrl_${i}')" style="margin-top:6px; font-size:0.78rem; color:#cbd5e1;" />
+              </div>
+            `).join('')}
+            <button onclick="edAddDjSong()" style="width:100%; padding:8px; background:#7e22ce; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR CANCIÓN A CABINA DJ</button>
+          </div>
+
+          <!-- 4. JUEGO ADIVINA LAS CANCIONES (NIGHTCLUB) -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #ff2a85; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#ff2a85; font-size:1rem; margin-bottom:6px;">🎵 4. JUEGO ADIVINA LAS CANCIONES (NIGHTCLUB)</div>
+            ${(appData.guessSongs || []).map((gs, i) => `
+              <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
+                <div style="font-size:0.78rem; color:#fda4af; font-weight:700;">Canción #${i + 1}</div>
+                <input id="edGsClue_${i}" class="edit-input" value="${escapeHtmlAttr(gs.clue)}" placeholder="Pista de la canción" />
+                <input id="edGsOpt0_${i}" class="edit-input" value="${escapeHtmlAttr((gs.options || [])[0] || '')}" placeholder="Opción 1" />
+                <input id="edGsOpt1_${i}" class="edit-input" value="${escapeHtmlAttr((gs.options || [])[1] || '')}" placeholder="Opción 2" />
+                <input id="edGsOpt2_${i}" class="edit-input" value="${escapeHtmlAttr((gs.options || [])[2] || '')}" placeholder="Opción 3" />
+                <input id="edGsAns_${i}" class="edit-input" value="${escapeHtmlAttr(gs.answer)}" placeholder="Respuesta correcta (debe coincidir con una opción)" />
+                <input id="edGsAudio_${i}" class="edit-input" value="${escapeHtmlAttr(gs.audioUrl || '')}" placeholder="URL de trozo de canción (.mp3) o sube audio abajo" />
+                <input type="file" accept="audio/*" onchange="edUploadAudioFile(event, 'edGsAudio_${i}')" style="margin-top:6px; font-size:0.78rem; color:#cbd5e1;" />
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 5. CARTA DE AMOR Y CÁPSULA DEL TIEMPO -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #38bdf8; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#38bdf8; font-size:1rem; margin-bottom:6px;">💌 5. CARTA DE AMOR Y CÁPSULA DEL TIEMPO</div>
+            <label style="font-size:0.8rem; color:#fda4af; font-weight:700;">Carta de Amor Principal:</label>
+            <textarea id="edLoveLetter" class="edit-input" rows="3">${escapeHtmlAttr(appData.loveLetter)}</textarea>
+            <div style="font-size:0.82rem; color:#7dd3fc; font-weight:700; margin-top:10px;">Entradas de la Cápsula del Tiempo:</div>
+            ${(appData.timeCapsule || []).map((cap, i) => `
+              <div style="background:#090d16; padding:8px; border-radius:8px; margin-top:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.75rem; color:#94a3b8;">Entrada #${i + 1}</span>
+                  <button onclick="edRemoveCapsule(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>
+                </div>
+                <input id="edCapMonth_${i}" class="edit-input" value="${escapeHtmlAttr(cap.month)}" placeholder="Mes y año" />
+                <textarea id="edCapText_${i}" class="edit-input" rows="2" placeholder="Mensaje en la cápsula">${escapeHtmlAttr(cap.text)}</textarea>
+              </div>
+            `).join('')}
+            <button onclick="edAddCapsule()" style="margin-top:8px; width:100%; padding:8px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR ENTRADA A CÁPSULA DEL TIEMPO</button>
+          </div>
+
+          <!-- 6. CONTRATO 2027 (EL MIRADOR) -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #fb923c; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#fb923c; font-size:1rem; margin-bottom:6px;">📜 6. CONTRATO DE PAREJA 2027</div>
+            ${(appData.contractClauses || []).map((cl, i) => `
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px;">
+                <input id="edClause_${i}" class="edit-input" style="margin-top:0;" value="${escapeHtmlAttr(cl)}" />
+                ${appData.contractClauses.length > 1 ? `<button onclick="edRemoveClause(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px 10px; cursor:pointer;">🗑️</button>` : ''}
+              </div>
+            `).join('')}
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <button onclick="edAddClause()" style="flex:1; padding:8px; background:#ea580c; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR CLÁUSULA</button>
+              <button onclick="appData.contractSignedA=false; appData.contractSignedB=false; saveData(); showToast('✍️ Firmas reiniciadas');" style="padding:8px 12px; background:#334155; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">🔄 Reiniciar Firmas</button>
+            </div>
+          </div>
+
+          <!-- 7. TEST DE PAREJA Y PREMIO SUDADERA -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #fde047; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#fde047; font-size:1rem; margin-bottom:6px;">❓ 7. TEST DE PAREJA Y PREMIO SUDADERA</div>
+            <label style="font-size:0.8rem; color:#fef08a; font-weight:700;">Mensaje del Premio Final:</label>
+            <input id="edQuizPrize" class="edit-input" value="${escapeHtmlAttr(appData.quizPrizeText)}" />
+            ${(appData.quizQuestions || []).map((qq, i) => `
+              <div style="background:#090d16; padding:8px; border-radius:8px; margin-top:8px;">
+                <div style="font-size:0.78rem; color:#fde047; font-weight:700;">Pregunta #${i + 1}</div>
+                <input id="edQqText_${i}" class="edit-input" value="${escapeHtmlAttr(qq.q)}" placeholder="Pregunta" />
+                <input id="edQqOpt0_${i}" class="edit-input" value="${escapeHtmlAttr((qq.options || [])[0] || '')}" placeholder="Opción 0" />
+                <input id="edQqOpt1_${i}" class="edit-input" value="${escapeHtmlAttr((qq.options || [])[1] || '')}" placeholder="Opción 1" />
+                <input id="edQqOpt2_${i}" class="edit-input" value="${escapeHtmlAttr((qq.options || [])[2] || '')}" placeholder="Opción 2" />
+                <label style="font-size:0.75rem; color:#94a3b8;">Índice respuesta correcta (0, 1 o 2):</label>
+                <input id="edQqCorrect_${i}" type="number" min="0" max="2" class="edit-input" value="${qq.correct}" />
+                <input id="edQqJoke_${i}" class="edit-input" value="${escapeHtmlAttr(qq.joke || '')}" placeholder="Mensaje si falla" />
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 8. VALES CANJEABLES -->
+          <div style="background:rgba(15,23,42,0.85); border:1.5px solid #60a5fa; border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:900; color:#60a5fa; font-size:1rem; margin-bottom:6px;">🎟️ 8. VALES Y CUPONES CANJEABLES</div>
+            ${(appData.vouchers || []).map((v, i) => `
+              <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px; margin-bottom:6px;">
+                <input id="edVoucher_${i}" class="edit-input" style="margin-top:0;" value="${escapeHtmlAttr(v.title)}" placeholder="Título del vale" />
+                <input id="edVoucherCode_${i}" class="edit-input" style="margin-top:0;" value="${escapeHtmlAttr(v.code)}" placeholder="Código" />
+              </div>
+            `).join('')}
+          </div>
+
+          <button onclick="saveFullEditor()" style="margin-top:8px; width:100%; padding:14px; background:linear-gradient(90deg,#10b981,#34d399); color:#052e16; border:none; border-radius:12px; font-weight:900; font-size:1.05rem; cursor:pointer; box-shadow:0 6px 20px rgba(16,185,129,0.4);">💾 GUARDAR TODOS LOS CAMBIOS</button>`;
+        document.getElementById('fullEditorBody').innerHTML = html;
+        document.getElementById('fullEditorModal').style.display = 'flex';
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ Error al abrir el editor: ' + err.message);
       }
     }
 
@@ -4498,149 +4636,6 @@
       }
     }
 
-    function openFullEditorModal() {
-      let html = `<h2 style="font-family:'Bangers',cursive; font-size:2rem; color:#00f0ff;">✏️ MODO EDITOR COMPLETO (TODO EDITABLE)</h2>
-        <p style="color:#cbd5e1; font-size:0.84rem; margin-bottom:12px;">Edita cualquier recuerdo, foto, canción, carta, cápsula, contrato, test o vale. Todo se guarda al pulsar abajo.</p>
-
-        <!-- 1. NUESTRA HISTORIA (TELEPIZZA) -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #34d399; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#34d399; font-size:1rem; margin-bottom:6px;">💖 1. NUESTRA HISTORIA (TELEPIZZA)</div>
-          ${appData.telepizzaStory.map((st, i) => `
-            <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.78rem; color:#6ee7b7; font-weight:700;">Capítulo #${i + 1}</span>
-                ${appData.telepizzaStory.length > 1 ? `<button onclick="edRemoveStory(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>` : ''}
-              </div>
-              <input id="edStoryTitle_${i}" class="edit-input" value="${st.title.replace(/"/g, '&quot;')}" placeholder="Título del capítulo" />
-              <textarea id="edStoryText_${i}" class="edit-input" rows="2" placeholder="Texto del recuerdo">${st.text}</textarea>
-            </div>
-          `).join('')}
-          <button onclick="edAddStory()" style="width:100%; padding:8px; background:#059669; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR NUEVO CAPÍTULO A NUESTRA HISTORIA</button>
-        </div>
-
-        <!-- 2. ÁLBUM DE FOTOS -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #00f0ff; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#00f0ff; font-size:1rem; margin-bottom:6px;">📸 2. ÁLBUM DE FOTOS (EDITAR O SUBIR CUALQUIERA)</div>
-          ${appData.photos.map((ph, i) => `
-            <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.78rem; color:#7dd3fc; font-weight:700;">Foto #${i + 1}</span>
-                ${appData.photos.length > 1 ? `<button onclick="edRemovePhoto(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>` : ''}
-              </div>
-              <input id="edPhotoTitle_${i}" class="edit-input" value="${ph.title.replace(/"/g, '&quot;')}" placeholder="Título de la foto" />
-              <input id="edPhotoDesc_${i}" class="edit-input" value="${ph.desc.replace(/"/g, '&quot;')}" placeholder="Descripción" />
-              <input id="edPhotoUrl_${i}" class="edit-input" value="${ph.url.replace(/"/g, '&quot;')}" placeholder="Enlace URL de la imagen" />
-              <input type="file" accept="image/*" onchange="edUploadPhotoFile(event, ${i})" style="margin-top:6px; font-size:0.78rem; color:#cbd5e1;" />
-            </div>
-          `).join('')}
-          <button onclick="edAddPhoto()" style="width:100%; padding:8px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR NUEVA FOTO AL ÁLBUM</button>
-        </div>
-
-        <!-- 3. CABINA DE DJ / RADIO -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #c084fc; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#c084fc; font-size:1rem; margin-bottom:6px;">🎧 3. CANCIONES DE LA CABINA DE DJ Y RADIO</div>
-          ${appData.radioStations.map((st, i) => `
-            <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.78rem; color:#e9d5ff; font-weight:700;">Pista DJ #${i + 1}</span>
-                ${appData.radioStations.length > 1 ? `<button onclick="edRemoveDjSong(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>` : ''}
-              </div>
-              <input id="edDjName_${i}" class="edit-input" value="${st.name.replace(/"/g, '&quot;')}" placeholder="Nombre emisora / playlist" />
-              <input id="edDjSong_${i}" class="edit-input" value="${st.song.replace(/"/g, '&quot;')}" placeholder="Título de la canción" />
-              <input id="edDjNote_${i}" class="edit-input" value="${st.note.replace(/"/g, '&quot;')}" placeholder="Dedicatoria" />
-              <input id="edDjUrl_${i}" class="edit-input" value="${(st.url || '').replace(/"/g, '&quot;')}" placeholder="URL de audio (.mp3) o sube archivo abajo" />
-              <input type="file" accept="audio/*" onchange="edUploadAudioFile(event, 'edDjUrl_${i}')" style="margin-top:6px; font-size:0.78rem; color:#cbd5e1;" />
-            </div>
-          `).join('')}
-          <button onclick="edAddDjSong()" style="width:100%; padding:8px; background:#7e22ce; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR CANCIÓN A CABINA DJ</button>
-        </div>
-
-        <!-- 4. JUEGO ADIVINA LAS CANCIONES (NIGHTCLUB) -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #ff2a85; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#ff2a85; font-size:1rem; margin-bottom:6px;">🎵 4. JUEGO ADIVINA LAS CANCIONES (NIGHTCLUB)</div>
-          ${appData.guessSongs.map((gs, i) => `
-            <div style="background:#090d16; padding:8px; border-radius:8px; margin-bottom:8px;">
-              <div style="font-size:0.78rem; color:#fda4af; font-weight:700;">Canción #${i + 1}</div>
-              <input id="edGsClue_${i}" class="edit-input" value="${gs.clue.replace(/"/g, '&quot;')}" placeholder="Pista de la canción" />
-              <input id="edGsOpt0_${i}" class="edit-input" value="${(gs.options[0] || '').replace(/"/g, '&quot;')}" placeholder="Opción 1" />
-              <input id="edGsOpt1_${i}" class="edit-input" value="${(gs.options[1] || '').replace(/"/g, '&quot;')}" placeholder="Opción 2" />
-              <input id="edGsOpt2_${i}" class="edit-input" value="${(gs.options[2] || '').replace(/"/g, '&quot;')}" placeholder="Opción 3" />
-              <input id="edGsAns_${i}" class="edit-input" value="${gs.answer.replace(/"/g, '&quot;')}" placeholder="Respuesta correcta (debe coincidir con una opción)" />
-              <input id="edGsAudio_${i}" class="edit-input" value="${(gs.audioUrl || '').replace(/"/g, '&quot;')}" placeholder="URL de trozo de canción (.mp3) o sube audio abajo" />
-              <input type="file" accept="audio/*" onchange="edUploadAudioFile(event, 'edGsAudio_${i}')" style="margin-top:6px; font-size:0.78rem; color:#cbd5e1;" />
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- 5. CARTA DE AMOR Y CÁPSULA DEL TIEMPO -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #38bdf8; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#38bdf8; font-size:1rem; margin-bottom:6px;">💌 5. CARTA DE AMOR Y CÁPSULA DEL TIEMPO</div>
-          <label style="font-size:0.8rem; color:#fda4af; font-weight:700;">Carta de Amor Principal:</label>
-          <textarea id="edLoveLetter" class="edit-input" rows="3">${appData.loveLetter}</textarea>
-          <div style="font-size:0.82rem; color:#7dd3fc; font-weight:700; margin-top:10px;">Entradas de la Cápsula del Tiempo:</div>
-          ${appData.timeCapsule.map((cap, i) => `
-            <div style="background:#090d16; padding:8px; border-radius:8px; margin-top:6px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.75rem; color:#94a3b8;">Entrada #${i + 1}</span>
-                <button onclick="edRemoveCapsule(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:2px 8px; font-size:0.75rem; cursor:pointer;">🗑️ Borrar</button>
-              </div>
-              <input id="edCapMonth_${i}" class="edit-input" value="${cap.month.replace(/"/g, '&quot;')}" placeholder="Mes y año" />
-              <textarea id="edCapText_${i}" class="edit-input" rows="2" placeholder="Mensaje en la cápsula">${cap.text}</textarea>
-            </div>
-          `).join('')}
-          <button onclick="edAddCapsule()" style="margin-top:8px; width:100%; padding:8px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR ENTRADA A CÁPSULA DEL TIEMPO</button>
-        </div>
-
-        <!-- 6. CONTRATO 2027 (EL MIRADOR) -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #fb923c; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#fb923c; font-size:1rem; margin-bottom:6px;">📜 6. CONTRATO DE PAREJA 2027</div>
-          ${appData.contractClauses.map((cl, i) => `
-            <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px;">
-              <input id="edClause_${i}" class="edit-input" style="margin-top:0;" value="${cl.replace(/"/g, '&quot;')}" />
-              ${appData.contractClauses.length > 1 ? `<button onclick="edRemoveClause(${i})" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px 10px; cursor:pointer;">🗑️</button>` : ''}
-            </div>
-          `).join('')}
-          <div style="display:flex; gap:8px; margin-top:6px;">
-            <button onclick="edAddClause()" style="flex:1; padding:8px; background:#ea580c; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer;">➕ AÑADIR CLÁUSULA</button>
-            <button onclick="appData.contractSignedA=false; appData.contractSignedB=false; saveData(); showToast('✍️ Firmas reiniciadas');" style="padding:8px 12px; background:#334155; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">🔄 Reiniciar Firmas</button>
-          </div>
-        </div>
-
-        <!-- 7. TEST DE PAREJA Y PREMIO SUDADERA -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #fde047; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#fde047; font-size:1rem; margin-bottom:6px;">❓ 7. TEST DE PAREJA Y PREMIO SUDADERA</div>
-          <label style="font-size:0.8rem; color:#fef08a; font-weight:700;">Mensaje del Premio Final:</label>
-          <input id="edQuizPrize" class="edit-input" value="${appData.quizPrizeText.replace(/"/g, '&quot;')}" />
-          ${appData.quizQuestions.map((qq, i) => `
-            <div style="background:#090d16; padding:8px; border-radius:8px; margin-top:8px;">
-              <div style="font-size:0.78rem; color:#fde047; font-weight:700;">Pregunta #${i + 1}</div>
-              <input id="edQqText_${i}" class="edit-input" value="${qq.q.replace(/"/g, '&quot;')}" placeholder="Pregunta" />
-              <input id="edQqOpt0_${i}" class="edit-input" value="${(qq.options[0] || '').replace(/"/g, '&quot;')}" placeholder="Opción 0" />
-              <input id="edQqOpt1_${i}" class="edit-input" value="${(qq.options[1] || '').replace(/"/g, '&quot;')}" placeholder="Opción 1" />
-              <input id="edQqOpt2_${i}" class="edit-input" value="${(qq.options[2] || '').replace(/"/g, '&quot;')}" placeholder="Opción 2" />
-              <label style="font-size:0.75rem; color:#94a3b8;">Índice respuesta correcta (0, 1 o 2):</label>
-              <input id="edQqCorrect_${i}" type="number" min="0" max="2" class="edit-input" value="${qq.correct}" />
-              <input id="edQqJoke_${i}" class="edit-input" value="${(qq.joke || '').replace(/"/g, '&quot;')}" placeholder="Mensaje si falla" />
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- 8. VALES CANJEABLES -->
-        <div style="background:rgba(15,23,42,0.85); border:1.5px solid #60a5fa; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:900; color:#60a5fa; font-size:1rem; margin-bottom:6px;">🎟️ 8. VALES Y CUPONES CANJEABLES</div>
-          ${appData.vouchers.map((v, i) => `
-            <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px; margin-bottom:6px;">
-              <input id="edVoucher_${i}" class="edit-input" style="margin-top:0;" value="${v.title.replace(/"/g, '&quot;')}" placeholder="Título del vale" />
-              <input id="edVoucherCode_${i}" class="edit-input" style="margin-top:0;" value="${v.code.replace(/"/g, '&quot;')}" placeholder="Código" />
-            </div>
-          `).join('')}
-        </div>
-
-        <button onclick="saveFullEditor()" style="margin-top:8px; width:100%; padding:14px; background:linear-gradient(90deg,#10b981,#34d399); color:#052e16; border:none; border-radius:12px; font-weight:900; font-size:1.05rem; cursor:pointer; box-shadow:0 6px 20px rgba(16,185,129,0.4);">💾 GUARDAR TODOS LOS CAMBIOS</button>`;
-      document.getElementById('fullEditorBody').innerHTML = html;
-      document.getElementById('fullEditorModal').style.display = 'flex';
-    }
-
     function syncEditorInputsToMemory() {
       const ll = document.getElementById('edLoveLetter');
       if (ll) appData.loveLetter = ll.value;
@@ -4809,18 +4804,6 @@
       saveData();
       document.getElementById('fullEditorModal').style.display = 'none';
       showToast('✅ ¡Todo guardado! Usa ☁️ Sync si quieres subirlo a GitHub');
-    }
-
-    function saveFullEditor() {
-      appData.loveLetter = document.getElementById('edLoveLetter').value;
-      appData.quizPrizeText = document.getElementById('edQuizPrize').value;
-      appData.vouchers.forEach((v, i) => {
-        const el = document.getElementById('edVoucher_' + i);
-        if (el) v.title = el.value;
-      });
-      saveData();
-      document.getElementById('fullEditorModal').style.display = 'none';
-      showToast('✅ ¡Todos los cambios guardados en este dispositivo!');
     }
 
     function openGithubModal() {
