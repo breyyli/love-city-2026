@@ -1,0 +1,341 @@
+{
+  "editPassword": "251226",
+  "selectedSkin": "blackB",
+  "partnerOutfit": "party",
+  "selectedVehicle": "telepizzaMoto",
+  "customSkinDataUrl": "",
+  "loveHearts": 1,
+  "completedHeartActions": [],
+  "unlockedBuildings": [
+    "telepizza"
+  ],
+  "completedMinigames": [],
+  "vouchers": [
+    {
+      "id": "v_palm1",
+      "title": "Vale por una cena gratis en Tierra Burrito ",
+      "code": "BURRITO-2026",
+      "unlocked": true,
+      "redeemed": true
+    },
+    {
+      "id": "v_palm2",
+      "title": "Vale por un buffet libre juntos",
+      "code": "WOK-VIP-26",
+      "unlocked": true,
+      "redeemed": false
+    },
+    {
+      "id": "v_disco",
+      "title": "Vale por una noche de fiesta y bailes sin fin",
+      "code": "DISCO-LOVE",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_burrito",
+      "title": "Vale por elegir tú la película y las palomitas",
+      "code": "CINE-VIP-26",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_mirador",
+      "title": "Vale Estelar: Un deseo especial cumplido al 100%",
+      "code": "STAR-WISH-27",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_arcade",
+      "title": "Vale por un masaje relajante de 30 minutos",
+      "code": "ARCADE-RELAX",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_arc_tetris",
+      "title": "Cupón Extra Arcade: Postre favorito a elegir",
+      "code": "TETRIS-SWEET",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_arc_memory",
+      "title": "Cupón Extra Arcade: Desayuno en la cama",
+      "code": "MEM-BRUNCH",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_arc_snake",
+      "title": "Cupón Extra Arcade: Tarde de manta y series",
+      "code": "SNAKE-COZY",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_arc_maze",
+      "title": "Cupón Extra Arcade: Escapada sorpresa en coche",
+      "code": "MAZE-DRIVE",
+      "unlocked": false,
+      "redeemed": false
+    },
+    {
+      "id": "v_quiz_hoodie",
+      "title": "🧥 PREMIO TEST: ¡Vale por una SUDADERA elegida por ti!",
+      "code": "HOODIE-VIP-26",
+      "unlocked": false,
+      "redeemed": false
+    }
+  ],
+  "albumUnlockedCount": 0,
+  "photos": [
+    {
+      "title": "#01 ATARDECER EN LOVE CITY",
+      "desc": "Pequeños momentos que se convierten en nuestras mejores historias.",
+      "img": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+      "url": ""
+    },
+    {
+      "title": "#02 RUTA NOCTURNA",
+      "desc": "Risas infinitas bajo las luces de neón de la ciudad.",
+      "img": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+      "url": ""
+    },
+    {
+      "title": "#03 NUESTRO 2026",
+      "desc": "Listos para cualquier misión que venga por delante.",
+      "img": "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=600&q=80",
+      "url": ""
+    }
+  ],
+  "radioStations": [
+    {
+      "name": "104.5 FM · Radio Nuestra Historia",
+      "song": "Nuestra Canción Especial",
+      "note": "Cada vez que suena me acuerdo de tu sonrisa.",
+      "url": ""
+    },
+    {
+      "name": "98.2 FM · Nightclub Love Hits",
+      "song": "Noche de Neones & Besos",
+      "note": "La canción que bailamos sin parar.",
+      "url": ""
+    },
+    {
+      "name": "101.9 FM · Mirador Estelar",
+      "song": "Bajo las Estrellas 2026",
+      "note": "Para mirar la ciudad contigo.",
+      "url": ""
+    }
+  ],
+  "guessSongs": [
+    {
+      "clue": "🎵 Pista 1: La canción que sonaba cuando nos conocimos",
+      "answer": "Nuestra Canción",
+      "options": [
+        "Nuestra Canción",
+        "Despacito",
+        "La Macarena"
+      ],
+      "audioUrl": ""
+    },
+    {
+      "clue": "🎵 Pista 2: Nuestro temazo favorito para cantar en el coche",
+      "answer": "Noche de Neones",
+      "options": [
+        "Himno del Fútbol",
+        "Noche de Neones",
+        "Baby Shark"
+      ],
+      "audioUrl": ""
+    },
+    {
+      "clue": "🎵 Pista 3: La melodía perfecta para nuestro primer beso",
+      "answer": "Bajo las Estrellas",
+      "options": [
+        "Bajo las Estrellas",
+        "Cumpleaños Feliz",
+        "Bomba"
+      ],
+      "audioUrl": ""
+    }
+  ],
+  "loveLetter": "Hay encuentros que llegan cuando una ya ha decidido cerrar la puerta, y el nuestro es la prueba más bonita de que a veces la vida sabe mejor que nosotros lo que necesitamos.\n\nCuando nos conocimos, yo venía de una decepción muy grande. Sentía que mis sueños y mis esperanzas de encontrar a alguien que pensara como yo, que de verdad valiera la pena, se habían roto. Incluso llegaron a decirme que estaba loca por pedir tanto, que tenía que resignarme a lo mediocre y conformarme con menos de lo que mi corazón buscaba. Y por un momento, casi me lo creo.\n\nEntonces apareciste tú. Para mí fue completamente sin querer, una sorpresa en medio de un momento en el que no buscaba nada. Pero hoy sé que para ti no fue casualidad; sé que me viste, que viste una oportunidad y que te esforzaste por buscarme y acercarte a mí. No sabes cuánto agradezco que no te hayas rendido y que hayas puesto ese empeño en encontrarme.\n\nLo que empezó como algo totalmente inesperado se ha convertido en el mejor regalo de mi vida. Encontrar a una persona tan bonita como tú, tan afín a mí y tan perfecta para lo que soy, me demostró que no estaba loca: simplemente estaba esperando a la persona correcta. Eres muchísimo mejor de lo que jamás esperé o pude haber imaginado.\n\nMi mayor deseo es que podamos seguir caminando juntos por siempre. Sé que, como en toda historia real, tendremos nuestros altibajos, pero confío plenamente en que cada obstáculo nos servirá para aprender, crecer y terminar todavía más unidos.\n\nTe quiero muchísimo. Gracias por llegar, por quedarte y por devolverme la ilusión de una forma tan bonita. Por muchos años más a tu lado.❤️",
+  "telepizzaStory": [
+    {
+      "title": "Capítulo 1 · El Primer Turno",
+      "text": "Todo empezó entrando a trabajar en el Telepizza Puerta de Toledo, sin imaginar que allí estaba la persona que cambiaría mi vida."
+    },
+    {
+      "title": "Capítulo 2 · Leila Rompiendo el Hielo",
+      "text": "Él era un repartidor súper tímido que hablaba poquito, hasta que nuestra amiga Leila nos ayudó a romper el hielo entre pizza y pizza."
+    },
+    {
+      "title": "Capítulo 3 · La Invitación al Billar",
+      "text": "Tras cerrar las últimas cajas del turno llegó la pregunta mágica: \"¿Vamos a echar unas partidas al billar?\"."
+    }
+  ],
+  "timeCapsule": [
+    {
+      "month": "Noviembre 2026",
+      "text": "El mes en que cumplí años y recibí el mejor regalo que no pedí. No solo celebramos mi día con detalles preciosos, sino que me pediste que fuera tu novia. Aquí empezó oficialmente nuestra historia, demostrando que lo mejor llega cuando menos lo esperas."
+    },
+    {
+      "month": "Diciembre 2026",
+      "text": "Nuestra primera Navidad juntos y el mes en que conocí a tu familia. Ver de dónde vienes y compartir estas fechas contigo me confirmó que encajamos de una forma única. Cerramos el año siendo equipo y sintiéndome parte de tu vida."
+    },
+    {
+      "month": "Nuevo Mes 2026",
+      "text": "Mensaje para abrir dentro de un año..."
+    }
+  ],
+  "contractClauses": [
+    "Cláusula de la Gratitud: Nunca daremos por sentado lo que tenemos y recordaremos siempre la suerte de habernos encontrado.",
+    "Cláusula de los Altibajos: En los días difíciles recordaremos que somos un equipo contra el problema y nunca el uno contra el otro.",
+    "Cláusula de los Detalles: Mantendremos viva la magia del principio con abrazos sin motivo, mensajes inesperados y palabras bonitas a diario.",
+    "Cláusula del Apoyo Mutuo: Seremos el mayor fan y el refugio seguro de los sueños, proyectos y metas del otro.",
+    "Cláusula de la Regla de Oro: Queda prohibido irse a dormir enfadados sin haber hablado o, al menos, habernos dado un abrazo de tregua.",
+    "Cláusula de \"Sin Lectura de Mentes\": Si algo molesta o preocupa, se habla con claridad y cariño, dejando prohibido el silencio pasivo-agresivo.",
+    "Cláusula del Tiempo de Calidad: Tendremos al menos una cita al mes sin pantallas de por medio para desconectar del mundo y conectar entre nosotros.",
+    "Cláusula del Espacio Propio: Respetaremos y apoyaremos los momentos a solas, los hobbies y el tiempo con amigos de cada uno sin culpas ni reclamos.",
+    "Cláusula de Mimos de Emergencia: Ante un mal día, la otra parte está legalmente obligada a suministrar abrazos ilimitados y comida rica de inmediato.",
+    "Cláusula del Plato Compartido: La frase \"no tengo hambre, solo pico un poco\" es totalmente válida y permite robar patatas o postre sin previo aviso.",
+    "Cláusula de la Ropa Prestada: Se acepta que las sudaderas y camisetas más cómodas pasan a ser propiedad compartida por tiempo indefinido.",
+    "Cláusula de Indecisión: Para elegir película o restaurante, cada parte tiene derecho a un máximo de dos vetos antes de tener que proponer una opción real.",
+    "Cláusula de Renovación: Este contrato tiene una validez de 365 días, tras los cuales nos reuniremos en una cita especial para celebrar todo lo vivido y firmarlo por muchos años más."
+  ],
+  "contractSignedA": false,
+  "contractSignedB": false,
+  "quizQuestions": [
+    {
+      "q": "¿Dónde empezó toda nuestra historia?",
+      "options": [
+        "A) En el Telepizza Puerta de Toledo",
+        "B) En la Luna",
+        "C) En un submarino"
+      ],
+      "correct": 0,
+      "joke": "¡Casi! Pero no teníamos traje espacial aún 😂"
+    },
+    {
+      "q": "¿Cuál es nuestro plan infalible cuando tenemos hambre?",
+      "options": [
+        "A) Comer aire",
+        "B) Tierra Burrito / WOK",
+        "C) Solo lechuga"
+      ],
+      "correct": 1,
+      "joke": "¡Ni de broma! Necesitamos un buen burrito o wok."
+    },
+    {
+      "q": "¿Quién tiene siempre la razón en las discusiones de pareja?",
+      "options": [
+        "A) El gato",
+        "B) Quien invite a cenar",
+        "C) Los dos con un abrazo"
+      ],
+      "correct": 2,
+      "joke": "¡Un abrazo lo arregla todo al instante!"
+    }
+  ],
+  "quizPrizeText": "🧥 ¡PREMIO DESBLOQUEADO! Te has ganado una SUDADERA especial (guardada en tu Mochila) ❤️",
+  "editorPassword": "251226",
+  "customSkinImg": null,
+  "letterTitle": "PARA MI COMPAÑERO DE LOVE CITY ❤️",
+  "letterBody": "Desde que empezamos esta partida juntos, cada día se siente como explorar Love City al atardecer. No importa si estamos cruzando la ciudad en coche o disfrutando de las vistas desde lo alto: eres mi persona favorita en el mundo.",
+  "tracks": [
+    {
+      "name": "Sunset Drive in Love City",
+      "artist": "Love City Synth FM",
+      "baseFreq": 110,
+      "tempo": 115
+    },
+    {
+      "name": "Cruising Over Neon",
+      "artist": "2026 Midnight Beats",
+      "baseFreq": 130.81,
+      "tempo": 128
+    },
+    {
+      "name": "Midnight Love Rooftop",
+      "artist": "Ocean Drive 80s",
+      "baseFreq": 98,
+      "tempo": 100
+    }
+  ],
+  "timeline": [
+    {
+      "date": "CAPÍTULO 01 // EL INICIO",
+      "title": "Primer encuentro",
+      "desc": "El momento exacto en que empezó nuestra historia."
+    },
+    {
+      "date": "CAPÍTULO 02 // AVENTURA",
+      "title": "Momentos que guardo",
+      "desc": "Cada charla eterna y cada risa compartida."
+    }
+  ],
+  "contract": {
+    "subtitle": "TRATADO OFICIAL LOVE CITY // EDICIÓN 2026",
+    "title": "CONTRATO DE RENOVACIÓN DE AMOR 2027",
+    "clauses": [
+      "Cláusula 1: Derecho inalienable a robar patatas fritas del plato ajeno sin previo aviso.",
+      "Cláusula 2: Obligación de darse un beso antes de dormir, incluso si hubo algún mini enfado durante el día.",
+      "Cláusula 3: Mínimo una cita épica al mes con banda sonora de Love City y abrazos ilimitados."
+    ],
+    "signer1Name": "Brenda Velazco Vergara ",
+    "signer2Name": "Ismael Rodriguez García",
+    "signer1Signed": false,
+    "signer2Signed": false
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "1. Si nos toca elegir dónde cenar este viernes sin discutir, ¿por dónde tiramos?",
+        "options": [
+          "A) Una cafetería a tomar pan con chocolate caliente",
+          "B) A un buffet donde podamos probar de todo un poco",
+          ") Un sitio de sushi para llevar y comer en casa"
+        ],
+        "correctIdx": 1,
+        "jokes": [
+          "¡Error! Sabes que el pan con chocolate no me gusta.",
+          "¡Error! En Love City nunca hay tráfico cuando vamos juntos 😄",
+          "¡Casi! Me encanta el sushi, pero el buffet juntos gana por goleada."
+        ]
+      },
+      {
+        "q": "2. ¿Qué plan de tarde o noche encaja más conmigo cuando quiero desconectar?",
+        "options": [
+          "A) Una peli o tomar unas copas contigo",
+          "B) Ir a una discoteca y bailar toda la noche.",
+          "C) Estar todo el día con el móvil."
+        ],
+        "correctIdx": 0,
+        "jokes": [
+          "¡Mentira! Sabes que es imposible resistirse 🍟",
+          "¡Error! No va tanto conmigo como tomar o ver algo copntigo.",
+          "¡Alerta roja! Eso violaría la Cláusula 1 del contrato 🚨"
+        ]
+      },
+      {
+        "q": "3. Cuando he tenido un día malo o agobio por el trabajo, ¿qué valoro más de ti?",
+        "options": [
+          "A) Que estés ahí apoyándome.",
+          "B) Que me des mimos y besos",
+          "C) Que me des lecciones de vida."
+        ],
+        "correctIdx": 0,
+        "jokes": [
+          "¡Ni en broma! Ese no tiene ni estilo 😎",
+          "¡Casi! Prueba mejor con la opción C ✨",
+          ""
+        ]
+      }
+    ],
+    "prizeTitle": "¡PREMIO DESBLOQUEADO!",
+    "prizeText": "Te has ganado un beso enorme (canjeable inmediatamente en la vida real) 💋❤️"
+  }
+}
